@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "Zoho Sprints Commit Helper",
+  "version": "1.0",
+  "description": "Quickly format done tasks for commit messages",
+  "permissions": ["activeTab", "scripting", "storage"],
+  "host_permissions": ["https://sprints.zoho.in/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": "logo.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://sprints.zoho.in/*"],
+      "js": ["content.js"]
+    }
+  ]
+}

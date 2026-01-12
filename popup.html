@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        width: 520px;
+        padding: 0;
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto',
+          sans-serif;
+        background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        color: #e4e4e7;
+      }
+
+      .container {
+        padding: 24px;
+      }
+
+      h2 {
+        margin: 0 0 20px 0;
+        font-size: 22px;
+        font-weight: 600;
+        color: #ffffff;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      h2::before {
+        content: '⚡';
+        font-size: 24px;
+      }
+
+      h3 {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 600;
+        color: #a1a1aa;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+      }
+
+      .config-section {
+        margin-bottom: 16px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 12px;
+        backdrop-filter: blur(10px);
+        transition: all 0.3s ease;
+      }
+
+      .config-section:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .settings-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+
+      .input-group {
+        margin-bottom: 12px;
+      }
+
+      .input-group:last-child {
+        margin-bottom: 0;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 6px;
+        font-size: 12px;
+        font-weight: 500;
+        color: #a1a1aa;
+        letter-spacing: 0.3px;
+      }
+
+      input {
+        width: 100%;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.08);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        border-radius: 8px;
+        font-size: 13px;
+        color: #ffffff;
+        transition: all 0.2s ease;
+      }
+
+      input:focus {
+        outline: none;
+        background: rgba(255, 255, 255, 0.12);
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+      }
+
+      input::placeholder {
+        color: #71717a;
+      }
+
+      .status {
+        padding: 12px 14px;
+        margin-bottom: 16px;
+        border-radius: 10px;
+        font-size: 13px;
+        font-weight: 500;
+        display: none;
+        border-left: 3px solid;
+      }
+
+      .status.info {
+        background: rgba(59, 130, 246, 0.15);
+        color: #60a5fa;
+        border-color: #3b82f6;
+        display: block;
+      }
+
+      .status.success {
+        background: rgba(34, 197, 94, 0.15);
+        color: #4ade80;
+        border-color: #22c55e;
+        display: block;
+      }
+
+      .status.error {
+        background: rgba(239, 68, 68, 0.15);
+        color: #f87171;
+        border-color: #ef4444;
+        display: block;
+      }
+
+      .tasks-container {
+        max-height: 320px;
+        overflow-y: auto;
+        margin-bottom: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 8px;
+        background: rgba(0, 0, 0, 0.2);
+      }
+
+      .tasks-container::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .tasks-container::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 4px;
+      }
+
+      .tasks-container::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 4px;
+      }
+
+      .tasks-container::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+
+      .task-item {
+        padding: 12px 14px;
+        margin-bottom: 8px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        display: flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.03);
+      }
+
+      .task-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: rgba(255, 255, 255, 0.2);
+        transform: translateX(2px);
+      }
+
+      .task-item.selected {
+        background: rgba(99, 102, 241, 0.2);
+        border-color: #6366f1;
+        box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.2);
+      }
+
+      .task-item input[type='checkbox'] {
+        width: 18px;
+        height: 18px;
+        margin-right: 12px;
+        cursor: pointer;
+        accent-color: #6366f1;
+      }
+
+      .task-text {
+        flex: 1;
+        font-size: 13px;
+        color: #e4e4e7;
+        line-height: 1.5;
+      }
+
+      button {
+        width: 100%;
+        padding: 12px 16px;
+        border: none;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        letter-spacing: 0.3px;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+        color: white;
+        margin-bottom: 10px;
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        transform: translateY(-1px);
+        box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4);
+      }
+
+      .btn-primary:active {
+        transform: translateY(0);
+      }
+
+      .btn-primary:disabled {
+        background: rgba(255, 255, 255, 0.1);
+        color: #71717a;
+        cursor: not-allowed;
+        box-shadow: none;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.08);
+        color: #e4e4e7;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.12);
+        border-color: rgba(255, 255, 255, 0.2);
+      }
+
+      .btn-toggle {
+        width: auto;
+        padding: 6px 12px;
+        font-size: 12px;
+        background: rgba(255, 255, 255, 0.1);
+        color: #a1a1aa;
+      }
+
+      .btn-toggle:hover {
+        background: rgba(255, 255, 255, 0.15);
+        color: #e4e4e7;
+      }
+
+      .no-tasks {
+        text-align: center;
+        padding: 40px 20px;
+        color: #71717a;
+        font-size: 13px;
+      }
+
+      .hint-text {
+        font-size: 11px;
+        color: #71717a;
+        margin: 10px 0 0 0;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      #tasksContainer h3 {
+        margin: 16px 0 12px 0;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h2>Zoho Sprints Commit Helper</h2>
+
+      <div class="config-section">
+        <div class="settings-header">
+          <h3>⚙️ Settings</h3>
+          <button id="toggleSettings" class="btn-toggle">Show</button>
+        </div>
+
+        <div id="settingsPanel" style="display: none">
+          <div class="input-group">
+            <label>Team ID:</label>
+            <input type="text" id="teamId" placeholder="e.g., 60008432525" />
+          </div>
+          <div class="input-group">
+            <label>Project ID:</label>
+            <input
+              type="text"
+              id="projectId"
+              placeholder="e.g., 13939000000022011"
+            />
+          </div>
+          <div class="input-group">
+            <label>Owner ID (Your User ID):</label>
+            <input
+              type="text"
+              id="ownerId"
+              placeholder="e.g., 13939000000942045"
+            />
+          </div>
+          <div class="input-group">
+            <label>Done Lane ID:</label>
+            <input
+              type="text"
+              id="doneLaneId"
+              placeholder="e.g., 13939000000003097"
+            />
+          </div>
+          <button id="saveSettings" class="btn-primary">Save Settings</button>
+          <p class="hint-text">
+            💡 Find these IDs in Network tab when viewing sprints
+          </p>
+        </div>
+      </div>
+
+      <div class="config-section">
+        <div class="input-group">
+          <label>Sprint ID:</label>
+          <input
+            type="text"
+            id="sprintId"
+            placeholder="Enter current sprint ID"
+          />
+        </div>
+      </div>
+
+      <div id="status" class="status"></div>
+
+      <button class="btn-primary" id="fetchTasks">⚡ Fetch Done Tasks</button>
+
+      <div id="tasksContainer" style="display: none">
+        <h3>Select Tasks for Commit:</h3>
+        <div class="tasks-container" id="tasksList"></div>
+        <button class="btn-primary" id="copyTasks" disabled>
+          📋 Copy Selected Tasks
+        </button>
+        <button class="btn-secondary" id="selectAll">Select All</button>
+      </div>
+
+      <script src="popup.js"></script>
+    </div>
+  </body>
+</html>
